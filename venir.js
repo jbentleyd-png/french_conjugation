@@ -12,19 +12,27 @@ const thirds = ["il", "elle", "on", "ils", "elles"];
 function checkInput(input, pronoun, verb) {
   // check if pronoun is third person and convert accordingly
   if (thirds.includes(pronoun)) {
-    if (pronoun == "ils" || pronoun == "elles") {
-      pronoun = "thirdPlural";
-    } else {
-      pronoun = "thirdSing";
-    }
+    pronoun =
+      pronoun == "ils" || pronoun == "elles" ? "thirdPlural" : "thirdSingular";
   }
 
-  // get answer from verb object
-  // compare
+  return verb[pronoun] === input; // use brackets to use a var value as a property
 }
 
 // page interaction
+const feedback = document.getElementById("feedback");
+
 document.getElementById("quiz").addEventListener("submit", (e) => {
   e.preventDefault(); // stop the page reload
-  const input = document.getElementById("answer").value.trim().toLowerCase();
+  let input = document.getElementById("answer").value.trim().toLowerCase();
+  // check
+  // display feedback
+  if (checkInput(input, "vous", venir)) {
+    feedback.textContent = "Correct!";
+    feedback.style.color = "green";
+  } else {
+    feedback.textContent = "Try again!";
+    feedback.style.color = "red";
+  }
+  console.log("ended");
 });
