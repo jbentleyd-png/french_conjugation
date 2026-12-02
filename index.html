@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>French Conjugation Practice</title>
+    <link rel="stylesheet" href="styless.css" />
+    <script src="venir.js" defer></script>
+  </head>
+  <body>
+    <h1>French Conjugation Practice</h1>
+    <form id="quiz">
+      <label for="answer">
+        <div>Verb: <strong id="verb">venir</strong></div>
+        <div>Pronoun: <strong id="pronoun">vous</strong></div>
+      </label>
+      <input
+        type="text"
+        id="answer"
+        autocomplete="off"
+        autocapitalize="none"
+        spellcheck="false"
+      />
+      <button type="submit">Check</button>
+    </form>
+    <p id="feedback" aria-live="polite"></p>
+  </body>
+</html>
