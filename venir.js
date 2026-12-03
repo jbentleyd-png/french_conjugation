@@ -1,3 +1,15 @@
+const pronouns = [
+  "je",
+  "tu",
+  "il",
+  "elle",
+  "on",
+  "nous",
+  "vous",
+  "ils",
+  "elles",
+];
+
 const venir = {
   je: "viens",
   tu: "viens",
@@ -19,7 +31,15 @@ function checkInput(input, pronoun, verb) {
   return verb[pronoun] === input; // use brackets to use a var value as a property
 }
 
-// page interaction
+// randomize pronoun
+const pronounElement = document.getElementById("pronoun");
+
+function randPronoun(pronouns) {
+  chosenPronoun = pronouns[Math.floor(Math.random() * pronouns.length)];
+  pronounElement.textContent = chosenPronoun;
+}
+
+// Display feedback:
 const feedback = document.getElementById("feedback");
 
 document.getElementById("quiz").addEventListener("submit", (e) => {
@@ -27,7 +47,7 @@ document.getElementById("quiz").addEventListener("submit", (e) => {
   let input = document.getElementById("answer").value.trim().toLowerCase();
   // check
   // display feedback
-  if (checkInput(input, "vous", venir)) {
+  if (checkInput(input, pronounElement.textContent, venir)) {
     feedback.textContent = "Correct!";
     feedback.style.color = "green";
   } else {
@@ -36,3 +56,6 @@ document.getElementById("quiz").addEventListener("submit", (e) => {
   }
   console.log("ended");
 });
+
+// ON LOAD:
+randPronoun(pronouns);
