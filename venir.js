@@ -1,3 +1,5 @@
+import { verbs } from "./verbs.js";
+
 const pronouns = [
   "je",
   "tu",
@@ -8,27 +10,6 @@ const pronouns = [
   "vous",
   "ils",
   "elles",
-];
-
-const verbs = [
-  (venir = {
-    name: "venir",
-    je: "viens",
-    tu: "viens",
-    thirdSingular: "vient",
-    nous: "venons",
-    vous: "venez",
-    thirdPlural: "viennent",
-  }),
-  (aller = {
-    name: "aller",
-    je: "vais",
-    tu: "vas",
-    thirdSingular: "va",
-    nous: "allons",
-    vous: "allez",
-    thirdPlural: "vont",
-  }),
 ];
 
 // Check Answers:
@@ -50,7 +31,7 @@ function checkInput(input, pronoun, verbText) {
 const pronounElement = document.getElementById("pronoun");
 
 function randPronoun(pronouns) {
-  chosenPronoun = pronouns[Math.floor(Math.random() * pronouns.length)];
+  let chosenPronoun = pronouns[Math.floor(Math.random() * pronouns.length)];
   pronounElement.textContent = chosenPronoun;
 }
 
@@ -58,7 +39,7 @@ function randPronoun(pronouns) {
 const verbElement = document.getElementById("verb");
 
 function randVerb(verbs) {
-  chosenVerb = verbs[Math.floor(Math.random() * verbs.length)];
+  let chosenVerb = verbs[Math.floor(Math.random() * verbs.length)];
   verbElement.textContent = chosenVerb.name;
 }
 
