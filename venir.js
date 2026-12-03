@@ -10,24 +10,39 @@ const pronouns = [
   "elles",
 ];
 
-const venir = {
-  je: "viens",
-  tu: "viens",
-  thirdSingular: "vient",
-  nous: "venons",
-  vous: "venez",
-  thirdPlural: "viennent",
-};
+const verbs = [
+  (venir = {
+    name: "venir",
+    je: "viens",
+    tu: "viens",
+    thirdSingular: "vient",
+    nous: "venons",
+    vous: "venez",
+    thirdPlural: "viennent",
+  }),
+  (aller = {
+    name: "aller",
+    je: "vais",
+    tu: "vas",
+    thirdSingular: "va",
+    nous: "allons",
+    vous: "allez",
+    thirdPlural: "vont",
+  }),
+];
+
+// Check Answers:
 
 const thirds = ["il", "elle", "on", "ils", "elles"];
 
-function checkInput(input, pronoun, verb) {
+function checkInput(input, pronoun, verbText) {
   // check if pronoun is third person and convert accordingly
   if (thirds.includes(pronoun)) {
     pronoun =
       pronoun == "ils" || pronoun == "elles" ? "thirdPlural" : "thirdSingular";
   }
 
+  let verb = verbs.find((v) => v.name === verbText);
   return verb[pronoun] === input; // use brackets to use a var value as a property
 }
 
@@ -39,6 +54,14 @@ function randPronoun(pronouns) {
   pronounElement.textContent = chosenPronoun;
 }
 
+// randomize verb
+const verbElement = document.getElementById("verb");
+
+function randVerb(verbs) {
+  chosenVerb = verbs[Math.floor(Math.random() * verbs.length)];
+  verbElement.textContent = chosenVerb.name;
+}
+
 // Display feedback:
 const feedback = document.getElementById("feedback");
 
@@ -47,7 +70,7 @@ document.getElementById("quiz").addEventListener("submit", (e) => {
   let input = document.getElementById("answer").value.trim().toLowerCase();
   // check
   // display feedback
-  if (checkInput(input, pronounElement.textContent, venir)) {
+  if (checkInput(input, pronounElement.textContent, verbElement.textContent)) {
     feedback.textContent = "Correct!";
     feedback.style.color = "green";
   } else {
@@ -58,4 +81,5 @@ document.getElementById("quiz").addEventListener("submit", (e) => {
 });
 
 // ON LOAD:
+randVerb(verbs);
 randPronoun(pronouns);
