@@ -80,6 +80,14 @@ document.getElementById("quiz").addEventListener("submit", (e) => {
   console.log("ended");
 });
 
+// shuffle buttons:
+document.getElementById("shuffleVerb").addEventListener("click", (e) => {
+  randVerb(verbs);
+});
+document.getElementById("shufflePronoun").addEventListener("click", (e) => {
+  randPronoun(pronouns);
+});
+
 // ON LOAD:
 randVerb(verbs);
 randPronoun(pronouns);
