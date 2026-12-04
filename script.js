@@ -12,20 +12,6 @@ const pronouns = [
   "elles",
 ];
 
-// Check Answers:
-
-function fetchAnswer(verbText, pronoun) {
-  console.log(verbText);
-  console.log(pronoun);
-  let verb = verbs.find((v) => v.name === verbText);
-  console.log(verb);
-  return verb[pronoun]; // use brackets to use a var value as a property
-}
-
-function checkInput(input, pronoun, verbText) {
-  return fetchAnswer(verbText, pronoun) === input;
-}
-
 // RANDOMIZATION:
 const pronounElement = document.getElementById("pronoun");
 function randPronoun(pronouns) {
@@ -43,6 +29,33 @@ const verbElement = document.getElementById("verb");
 function randVerb(verbs) {
   let chosenVerb = verbs[Math.floor(Math.random() * verbs.length)];
   verbElement.textContent = chosenVerb.name;
+}
+
+// Shuffle on load:
+randVerb(verbs);
+randPronoun(pronouns);
+
+// shuffle buttons:
+document.getElementById("shuffleVerb").addEventListener("click", (e) => {
+  randVerb(verbs);
+});
+document.getElementById("shufflePronoun").addEventListener("click", (e) => {
+  randPronoun(pronouns);
+});
+
+// INPUT/ OUTPUT:
+// Check Answers:
+
+function fetchAnswer(verbText, pronoun) {
+  console.log(verbText);
+  console.log(pronoun);
+  let verb = verbs.find((v) => v.name === verbText);
+  console.log(verb);
+  return verb[pronoun]; // use brackets to use a var value as a property
+}
+
+function checkInput(input, pronoun, verbText) {
+  return fetchAnswer(verbText, pronoun) === input;
 }
 
 // Display feedback:
@@ -67,15 +80,3 @@ document.getElementById("quiz").addEventListener("submit", (e) => {
   }
   console.log("ended");
 });
-
-// shuffle buttons:
-document.getElementById("shuffleVerb").addEventListener("click", (e) => {
-  randVerb(verbs);
-});
-document.getElementById("shufflePronoun").addEventListener("click", (e) => {
-  randPronoun(pronouns);
-});
-
-// ON LOAD:
-randVerb(verbs);
-randPronoun(pronouns);
