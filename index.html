@@ -13,6 +13,7 @@
       <label for="answer">
         <div>Verb: <strong id="verb">venir</strong></div>
         <div>Pronoun: <strong id="pronoun"></strong></div>
+        <div>Tense: <strong id="tense"></strong></div>
       </label>
       <input
         type="text"
@@ -21,10 +22,24 @@
         autocapitalize="none"
         spellcheck="false"
       />
+      <div class="specialChars">
+        <button type="button" class="letter-btn">ç</button>
+        <button type="button" class="letter-btn">é</button>
+        <button type="button" class="letter-btn">à</button>
+        <button type="button" class="letter-btn">è</button>
+        <button type="button" class="letter-btn">â</button>
+        <button type="button" class="letter-btn">ê</button>
+        <button type="button" class="letter-btn">î</button>
+        <button type="button" class="letter-btn">ô</button>
+        <button type="button" class="letter-btn">û</button>
+        <button type="button" class="letter-btn">ï</button>
+        <button type="button" class="letter-btn">ü</button>
+      </div>
       <button type="submit">Check</button>
     </form>
     <p id="feedback" aria-live="polite"></p>
     <button id="shuffleVerb">Shuffle Verb</button>
     <button id="shufflePronoun">Shuffle Pronoun</button>
+    <button id="shuffleTense">Shuffle Tense</button>
   </body>
 </html>

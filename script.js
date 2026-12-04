@@ -1,4 +1,4 @@
-import { verbs } from "./verbs.js";
+import { verbs, presentVerbs, futurVerbs, tenses } from "./verbs.js";
 
 const pronouns = [
   "je",
@@ -14,30 +14,32 @@ const pronouns = [
 
 // Check Answers:
 
-const thirds = ["il", "elle", "on", "ils", "elles"];
-
-function checkInput(input, pronoun, verbText) {
-  // check if pronoun is third person and convert accordingly
-  if (thirds.includes(pronoun)) {
-    pronoun =
-      pronoun == "ils" || pronoun == "elles" ? "thirdPlural" : "thirdSingular";
-  }
-
+function fetchAnswer(verbText, pronoun) {
+  console.log(verbText);
+  console.log(pronoun);
   let verb = verbs.find((v) => v.name === verbText);
-  return verb[pronoun] === input; // use brackets to use a var value as a property
+  console.log(verb);
+  return verb[pronoun]; // use brackets to use a var value as a property
 }
 
-// randomize pronoun
-const pronounElement = document.getElementById("pronoun");
+function checkInput(input, pronoun, verbText) {
+  return fetchAnswer(verbText, pronoun) === input;
+}
 
+// RANDOMIZATION:
+const pronounElement = document.getElementById("pronoun");
 function randPronoun(pronouns) {
   let chosenPronoun = pronouns[Math.floor(Math.random() * pronouns.length)];
   pronounElement.textContent = chosenPronoun;
 }
+// precedes verb due to data structure:
+const tenseElement = document.getElementById("tense");
+function randTense(tenses) {
+  let chosenTense = tenses[Math.floor(Math.random() * tenses.length)];
+  tenseElement.textContent = chosenTense.name;
+}
 
-// randomize verb
 const verbElement = document.getElementById("verb");
-
 function randVerb(verbs) {
   let chosenVerb = verbs[Math.floor(Math.random() * verbs.length)];
   verbElement.textContent = chosenVerb.name;
@@ -55,7 +57,12 @@ document.getElementById("quiz").addEventListener("submit", (e) => {
     feedback.textContent = "Correct!";
     feedback.style.color = "green";
   } else {
-    feedback.textContent = "Try again!";
+    let correctAnswer = fetchAnswer(
+      verbElement.textContent,
+      pronounElement.textContent,
+    ); // breaking
+    console.log(`${correctAnswer} is the correctAnswer`);
+    feedback.textContent = `Correct answer: "${correctAnswer}". Try again!`;
     feedback.style.color = "red";
   }
   console.log("ended");
