@@ -1,5 +1,7 @@
 body {
   text-align: center;
+  color: white;
+  background-color: rgb(0, 4, 76);
 }
 
 form {

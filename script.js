@@ -80,3 +80,15 @@ document.getElementById("quiz").addEventListener("submit", (e) => {
   }
   console.log("ended");
 });
+
+const answerField = document.getElementById("answer");
+function inputSpecialCharacter() {}
+
+const specialChars = document.getElementsByClassName("letter-btn");
+
+Array.from(specialChars).forEach((specialChar) => {
+  specialChar.addEventListener("click", (e) => {
+    answerField.value += e.target.textContent;
+    console.log(answerField.value); // value, not textContent
+  });
+});
