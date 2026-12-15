@@ -1,4 +1,10 @@
-import { verbs, presentVerbs, futurVerbs, tenses } from "./verbs.js";
+import {
+  verbs,
+  presentVerbs,
+  futurVerbs,
+  tenses,
+  tenseStrings,
+} from "./verbs.js";
 
 const pronouns = [
   "je",
@@ -22,7 +28,7 @@ function randPronoun(pronouns) {
 const tenseElement = document.getElementById("tense");
 function randTense(tenses) {
   let chosenTense = tenses[Math.floor(Math.random() * tenses.length)];
-  tenseElement.textContent = chosenTense.name;
+  tenseElement.textContent = chosenTense;
 }
 
 const verbElement = document.getElementById("verb");
@@ -34,6 +40,7 @@ function randVerb(verbs) {
 // Shuffle on load:
 randVerb(verbs);
 randPronoun(pronouns);
+randTense(tenseStrings);
 
 // shuffle buttons:
 document.getElementById("shuffleVerb").addEventListener("click", (e) => {
@@ -42,20 +49,27 @@ document.getElementById("shuffleVerb").addEventListener("click", (e) => {
 document.getElementById("shufflePronoun").addEventListener("click", (e) => {
   randPronoun(pronouns);
 });
+document.getElementById("shuffleTense").addEventListener("click", (e) => {
+  randTense(tenseStrings);
+});
 
 // INPUT/ OUTPUT:
 // Check Answers:
 
-function fetchAnswer(verbText, pronoun) {
-  console.log(verbText);
-  console.log(pronoun);
-  let verb = verbs.find((v) => v.name === verbText);
+function fetchAnswer(verb, pronoun, tense) {
+  console.log(`pronoun is: ${pronoun}`);
+  console.log("verb of the day is:");
   console.log(verb);
-  return verb[pronoun]; // use brackets to use a var value as a property
+  let verbArr = tenses[tense];
+  console.log("tense is:");
+  console.log(verbArr);
+  let answerVerb = verbArr.find((v) => v.name === verb);
+  console.log(answerVerb[pronoun]);
+  return answerVerb[pronoun]; // use brackets to use a var value as a property
 }
 
-function checkInput(input, pronoun, verbText) {
-  return fetchAnswer(verbText, pronoun) === input;
+function checkInput(input, pronoun, verb, tense) {
+  return fetchAnswer(verb, pronoun, tense) === input;
 }
 
 // Display feedback:
@@ -66,19 +80,25 @@ document.getElementById("quiz").addEventListener("submit", (e) => {
   let input = document.getElementById("answer").value.trim().toLowerCase();
   // check
   // display feedback
-  if (checkInput(input, pronounElement.textContent, verbElement.textContent)) {
+  if (
+    checkInput(
+      input,
+      pronounElement.textContent,
+      verbElement.textContent,
+      tenseElement.textContent,
+    )
+  ) {
     feedback.textContent = "Correct!";
     feedback.style.color = "green";
   } else {
     let correctAnswer = fetchAnswer(
       verbElement.textContent,
       pronounElement.textContent,
+      tenseElement.textContent,
     ); // breaking
-    console.log(`${correctAnswer} is the correctAnswer`);
     feedback.textContent = `Correct answer: "${correctAnswer}". Try again!`;
     feedback.style.color = "red";
   }
-  console.log("ended");
 });
 
 const answerField = document.getElementById("answer");
@@ -88,7 +108,6 @@ const specialChars = document.getElementsByClassName("letter-btn");
 
 Array.from(specialChars).forEach((specialChar) => {
   specialChar.addEventListener("click", (e) => {
-    answerField.value += e.target.textContent;
-    console.log(answerField.value); // value, not textContent
+    answerField.value += e.target.textContent; // value, not textContent
   });
 });

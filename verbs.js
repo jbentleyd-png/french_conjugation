@@ -30,19 +30,23 @@ const presentVerbs = [
     name: "venir",
     je: "viens",
     tu: "viens",
-    thirdSingular: "vient",
+    il: "vient",
+    elle: "vient",
     nous: "venons",
     vous: "venez",
-    thirdPlural: "viennent",
+    ils: "viennent",
+    elles: "viennent",
   },
   {
     name: "aller",
     je: "vais",
     tu: "vas",
-    thirdSingular: "va",
+    il: "va",
+    elle: "va",
     nous: "allons",
     vous: "allez",
-    thirdPlural: "vont",
+    ils: "vont",
+    elles: "vont",
   },
 ];
 
@@ -54,7 +58,8 @@ const futurVerbs = [
     thirdSingular: "viendra",
     nous: "viendrons",
     vous: "viendrez",
-    thirdPlural: "viendront",
+    ils: "viendront",
+    elles: "viendront",
   },
   // this could be a could place to notice whether a verb will blend with 'je'
   {
@@ -64,12 +69,13 @@ const futurVerbs = [
     thirdSingular: "ira",
     nous: "irons",
     vous: "irez",
-    thirdPlural: "iront",
+    ils: "iront",
+    elles: "iront",
   },
 ];
 
 // ok this one will need to add:
-// multiple correct versions for 'vous'
+// multiple correct versions for 'vous', 'je'
 // il and elle work differently
 // note that etre verbs agree with subject, avoir ones agree with a preceding direct object
 
@@ -96,6 +102,11 @@ const PCVerbs = [
 ];
 */
 
-const tenses = [presentVerbs, futurVerbs];
+const tenseStrings = ["present", "futur"];
 
-export { verbs, presentVerbs, futurVerbs, tenses };
+const tenses = {
+  present: presentVerbs,
+  futur: futurVerbs,
+};
+
+export { verbs, presentVerbs, futurVerbs, tenses, tenseStrings };
